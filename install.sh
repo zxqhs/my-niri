@@ -4,14 +4,15 @@ set -euo pipefail
 src=$(cd "$(dirname "$0")" && pwd)
 apps=~/Документы/ПРИЛОЖЕНИЯ
 conf=~/.config/niri
+state=~/.local/state/noctalia
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 sudo pacman -Syu --needed base-devel git curl niri noctalia kitty yazi thunar neovim fish \
-  wireplumber playerctl pavucontrol telegram-desktop discord firefox obsidian nodejs npm
+  wireplumber playerctl pavucontrol telegram-desktop discord firefox obsidian nodejs npm cmatrix
 sudo npm install -g @deepseek-ai/dsh
 
-if ! pacman -Qq ayugram-desktop &>/dev/null; then
+if ! command -v AyuGram >/dev/null; then
   git clone https://aur.archlinux.org/ayugram-desktop-bin.git "$tmp/ayugram"
   (cd "$tmp/ayugram" && makepkg -si)
 fi
@@ -30,8 +31,12 @@ if [[ ! -d $apps/ArtCraft ]]; then
   mv "$tmp/squashfs-root" "$apps/ArtCraft"
 fi
 
-mkdir -p "$conf"
-[[ ! -f $conf/config.kdl ]] || cp --backup=numbered "$conf/config.kdl" "$conf/config.kdl.bak"
-sed '/vicinae/d' "$src/config.kdl" >"$conf/config.kdl"  # vicinae не ставим, бинд убираем
+put() { install -D -m644 --backup=numbered "$1" "$2"; }
+
+sed '/vicinae/d' "$src/niri/config.kdl" >"$tmp/config.kdl"  # vicinae не ставим, бинд убираем
+sed "s|/home/ninshi|$HOME|g" "$src/noctalia/settings.toml" >"$tmp/settings.toml"
+put "$tmp/config.kdl" "$conf/config.kdl"
+put "$tmp/settings.toml" "$state/settings.toml"
+put "$src/noctalia/state.toml" "$state/state.toml"
 touch "$conf/noctalia.kdl"
 niri validate
