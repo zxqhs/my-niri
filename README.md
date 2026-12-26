@@ -1,11 +1,11 @@
 <h1 align="center"><a href="https://github.com/niri-wm/niri">niri</a> config</h1>
 
 <p align="center">
-  <a href="https://github.com/noctalia-dev/noctalia">noctalia</a> shell, rounded corners, blur, smooth animations. Layouts `us,ru` (Alt+Shift).
+  <a href="https://github.com/noctalia-dev/noctalia">noctalia</a> shell, rounded corners, blur, smooth animations. Layouts: us,ru (Alt+Shift).
 </p>
 
 <p align="center">
-  <img src="screenshot.png" alt="Desktop" />
+  <img width="1600" height="900" alt="screenshot" src="https://github.com/user-attachments/assets/92414d93-f5de-41d7-a9a5-cc872319a7d7" />
 </p>
 
 <h2 align="center">Install</h2>
