@@ -10,8 +10,6 @@
 
 <h2 align="center">Install</h2>
 
-Requires [Arch Linux](https://archlinux.org).
-
 ```sh
 git clone https://github.com/zxqhs/my-niri && bash my-niri/install.sh
 ```
@@ -21,7 +19,7 @@ git clone https://github.com/zxqhs/my-niri && bash my-niri/install.sh
 * Updates the whole system (`pacman -Syu`).
 * Installs packages from Arch repositories, the [AUR](https://aur.archlinux.org), and globally via [npm](https://github.com/npm/cli).
 * Downloads [Zen](https://github.com/zen-browser/desktop) and [ArtCraft](https://github.com/storytold/craft-launcher) into `~/Документы/ПРИЛОЖЕНИЯ`.
-* Replaces `~/.config/niri/config.kdl` (backup at `config.kdl.bak`).
+* Replaces `~/.config/niri/config.kdl` and `~/.local/state/noctalia/{settings,state}.toml` (backups: `*.~1~`, `*.~2~`, …).
 
 <h2 align="center">Hotkeys</h2>
 
